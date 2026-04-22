@@ -1,0 +1,19 @@
+﻿@model EmployeeDirectory.Models.Employee
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+    <div class="card shadow p-4 text-center" style="width: 400px;">
+
+        <h2 class="mb-3">Employee Details</h2>
+
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Department:</strong> @Model.Department</p>
+        <p><strong>Salary:</strong> @Model.Salary</p>
+
+        <a href="/Employee/Index" class="btn btn-primary mt-3">
+            Back
+        </a>
+
+    </div>
+
+</div>

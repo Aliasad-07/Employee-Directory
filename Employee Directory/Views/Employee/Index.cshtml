@@ -1,0 +1,59 @@
+﻿@model List<EmployeeDirectory.Models.Employee>
+
+<h2 class="text-center mt-3">Employee List</h2>
+
+<!-- CENTER FILTER FORM -->
+<div class="d-flex justify-content-center mt-3 mb-3">
+    <form method="get" class="d-flex gap-2">
+
+        <input type="text"
+               name="department"
+               class="form-control"
+               placeholder="Filter by Department" />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+    </form>
+</div>
+
+<!-- ADD BUTTON CENTER -->
+<div class="text-center mb-3">
+    <a href="/Employee/Create" class="btn btn-success">
+        Add New Employee
+    </a>
+</div>
+
+<!-- TABLE -->
+<div class="container">
+    <table class="table table-bordered text-center shadow">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var emp in Model)
+            {
+                <tr>
+                    <td>@emp.Name</td>
+                    <td>@emp.Department</td>
+                    <td>@emp.Salary</td>
+                    <td>
+                        <a class="btn btn-info btn-sm"
+                               href="/Employee/Details/@emp.Id">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
